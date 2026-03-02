@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque BTS SIO - Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Bibliothèque BTS SIO</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="livres.html">Livres</a></li>
+                <li><a href="emprunts.html">Emprunts</a></li>
+                <li><a href="utilisateurs.html">Utilisateurs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Système de Gestion de Bibliothèque</h2>
+            <p>Interface de démonstration pour le BTS SIO</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-content">
+                    <p class="stat-label">Livres au catalogue</p>
+                    <h3 id="total-livres">-</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-content">
+                    <p class="stat-label">Utilisateurs inscrits</p>
+                    <h3 id="total-utilisateurs">-</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-content">
+                    <p class="stat-label">Emprunts en cours</p>
+                    <h3 id="emprunts-actifs">-</h3>
+                </div>
+            </div>
+
+            <div class="stat-card stat-card-warning">
+                <div class="stat-content">
+                    <p class="stat-label">Emprunts en retard</p>
+                    <h3 id="emprunts-retard">-</h3>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>Livres les mieux notés</h2>
+                <a href="livres.html" class="btn btn-secondary">Voir tous les livres</a>
+            </div>
+            <div id="top-livres" class="books-grid">
+                <div class="loading">Chargement...</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>Emprunts récents</h2>
+                <a href="emprunts.html" class="btn btn-secondary">Voir tous les emprunts</a>
+            </div>
+            <div id="recent-emprunts">
+                <div class="loading">Chargement...</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Informations sur le projet</h2>
+            <div class="info-box">
+                <h3>Base de données avec 7 tables</h3>
+                <ul>
+                    <li><strong>utilisateurs</strong> - Gestion des utilisateurs (étudiants, personnel, externes)</li>
+                    <li><strong>livres</strong> - Catalogue des livres avec ISBN, titre, résumé, etc.</li>
+                    <li><strong>auteurs</strong> - Informations sur les auteurs</li>
+                    <li><strong>categories</strong> - Catégories de livres</li>
+                    <li><strong>emprunts</strong> - Suivi des emprunts avec dates et statuts</li>
+                    <li><strong>reservations</strong> - Réservations de livres</li>
+                    <li><strong>avis</strong> - Avis et notes sur les livres</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS SIO - Projet de démonstration</p>
+            <p>API: <span id="api-status">Vérification...</span></p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

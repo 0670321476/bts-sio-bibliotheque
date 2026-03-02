@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Utilisateurs - Bibliothèque BTS SIO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Bibliothèque BTS SIO</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="livres.html">Livres</a></li>
+                <li><a href="emprunts.html">Emprunts</a></li>
+                <li><a href="utilisateurs.html" class="active">Utilisateurs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Gestion des Utilisateurs</h2>
+            <p>Gestion des membres de la bibliothèque</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Liste des utilisateurs</h2>
+                <button class="btn btn-primary" onclick="openAddUtilisateurModal()">Ajouter un utilisateur</button>
+            </div>
+
+            <div class="filters">
+                <div class="filters-row">
+                    <div class="form-group">
+                        <label for="filter-type">Type d'utilisateur</label>
+                        <select id="filter-type" class="form-control" onchange="applyFilters()">
+                            <option value="">Tous les types</option>
+                            <option value="etudiant">Étudiants</option>
+                            <option value="personnel">Personnel</option>
+                            <option value="externe">Externes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-statut">Statut</label>
+                        <select id="filter-statut" class="form-control" onchange="applyFilters()">
+                            <option value="">Tous les statuts</option>
+                            <option value="actif">Actifs</option>
+                            <option value="suspendu">Suspendus</option>
+                            <option value="inactif">Inactifs</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="utilisateurs-container">
+                <div class="loading">Chargement des utilisateurs...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter/Modifier Utilisateur -->
+    <div id="utilisateur-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter un utilisateur</h2>
+                <button class="modal-close" onclick="closeUtilisateurModal()">&times;</button>
+            </div>
+            <form id="utilisateur-form" onsubmit="saveUtilisateur(event)">
+                <input type="hidden" id="utilisateur-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="utilisateur-prenom">Prénom *</label>
+                        <input type="text" id="utilisateur-prenom" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="utilisateur-nom">Nom *</label>
+                        <input type="text" id="utilisateur-nom" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="utilisateur-numero-carte">Numéro de carte *</label>
+                        <input type="text" id="utilisateur-numero-carte" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="utilisateur-email">Email *</label>
+                        <input type="email" id="utilisateur-email" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="utilisateur-telephone">Téléphone</label>
+                        <input type="tel" id="utilisateur-telephone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="utilisateur-type">Type d'utilisateur *</label>
+                        <select id="utilisateur-type" class="form-control" required>
+                            <option value="etudiant">Étudiant</option>
+                            <option value="personnel">Personnel</option>
+                            <option value="externe">Externe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="utilisateur-adresse">Adresse</label>
+                    <textarea id="utilisateur-adresse" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="form-group" id="statut-group" style="display: none;">
+                    <label for="utilisateur-statut">Statut</label>
+                    <select id="utilisateur-statut" class="form-control">
+                        <option value="actif">Actif</option>
+                        <option value="suspendu">Suspendu</option>
+                        <option value="inactif">Inactif</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeUtilisateurModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Utilisateur -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Détails de l'utilisateur</h2>
+                <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+            </div>
+            <div id="details-content">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS SIO - Projet de démonstration</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utilisateurs.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Emprunts - Bibliothèque BTS SIO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Bibliothèque BTS SIO</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="livres.html">Livres</a></li>
+                <li><a href="emprunts.html" class="active">Emprunts</a></li>
+                <li><a href="utilisateurs.html">Utilisateurs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Gestion des Emprunts</h2>
+            <p>Suivi des emprunts et retours</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Liste des emprunts</h2>
+                <button class="btn btn-primary" onclick="openAddEmpruntModal()">Nouvel emprunt</button>
+            </div>
+
+            <div class="filters">
+                <div class="filters-row">
+                    <div class="form-group">
+                        <label for="filter-statut">Statut</label>
+                        <select id="filter-statut" class="form-control" onchange="applyFilters()">
+                            <option value="">Tous les statuts</option>
+                            <option value="en_cours">En cours</option>
+                            <option value="en_retard">En retard</option>
+                            <option value="retourne">Retournés</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emprunts-container">
+                <div class="loading">Chargement des emprunts...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nouvel Emprunt -->
+    <div id="emprunt-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nouvel emprunt</h2>
+                <button class="modal-close" onclick="closeEmpruntModal()">&times;</button>
+            </div>
+            <form id="emprunt-form" onsubmit="saveEmprunt(event)">
+                <div class="form-group">
+                    <label for="emprunt-utilisateur">Utilisateur *</label>
+                    <select id="emprunt-utilisateur" class="form-control" required>
+                        <option value="">Sélectionner un utilisateur</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emprunt-livre">Livre *</label>
+                    <select id="emprunt-livre" class="form-control" required>
+                        <option value="">Sélectionner un livre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emprunt-duree">Durée de l'emprunt (jours) *</label>
+                    <input type="number" id="emprunt-duree" class="form-control" value="14" min="1" max="90" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeEmpruntModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Créer l'emprunt</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Emprunt -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Détails de l'emprunt</h2>
+                <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+            </div>
+            <div id="details-content">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS SIO - Projet de démonstration</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/emprunts.js"></script>
+</body>
+</html>

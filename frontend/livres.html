@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Livres - Bibliothèque BTS SIO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Bibliothèque BTS SIO</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="livres.html" class="active">Livres</a></li>
+                <li><a href="emprunts.html">Emprunts</a></li>
+                <li><a href="utilisateurs.html">Utilisateurs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Gestion des Livres</h2>
+            <p>Catalogue complet de la bibliothèque</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <h2>Catalogue des livres</h2>
+                <button class="btn btn-primary" onclick="openAddLivreModal()">Ajouter un livre</button>
+            </div>
+
+            <div class="filters">
+                <div class="filters-row">
+                    <div class="form-group">
+                        <label for="filter-categorie">Catégorie</label>
+                        <select id="filter-categorie" class="form-control" onchange="applyFilters()">
+                            <option value="">Toutes les catégories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-auteur">Auteur</label>
+                        <select id="filter-auteur" class="form-control" onchange="applyFilters()">
+                            <option value="">Tous les auteurs</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filter-disponibilite">Disponibilité</label>
+                        <select id="filter-disponibilite" class="form-control" onchange="applyFilters()">
+                            <option value="">Tous</option>
+                            <option value="disponible">Disponibles</option>
+                            <option value="indisponible">Indisponibles</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="livres-container">
+                <div class="loading">Chargement des livres...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter/Modifier Livre -->
+    <div id="livre-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Ajouter un livre</h2>
+                <button class="modal-close" onclick="closeLivreModal()">&times;</button>
+            </div>
+            <form id="livre-form" onsubmit="saveLivre(event)">
+                <input type="hidden" id="livre-id">
+
+                <div class="form-group">
+                    <label for="livre-titre">Titre *</label>
+                    <input type="text" id="livre-titre" class="form-control" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="livre-isbn">ISBN</label>
+                        <input type="text" id="livre-isbn" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="livre-annee">Année de publication</label>
+                        <input type="number" id="livre-annee" class="form-control" min="1000" max="2100">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="livre-auteur">Auteur *</label>
+                        <select id="livre-auteur" class="form-control" required>
+                            <option value="">Sélectionner un auteur</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="livre-categorie">Catégorie *</label>
+                        <select id="livre-categorie" class="form-control" required>
+                            <option value="">Sélectionner une catégorie</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="livre-resume">Résumé</label>
+                    <textarea id="livre-resume" class="form-control"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="livre-exemplaires">Nombre d'exemplaires *</label>
+                        <input type="number" id="livre-exemplaires" class="form-control" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="livre-image">URL de l'image</label>
+                        <input type="url" id="livre-image" class="form-control">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeLivreModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails Livre -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Détails du livre</h2>
+                <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+            </div>
+            <div id="details-content">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BTS SIO - Projet de démonstration</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/livres.js"></script>
+</body>
+</html>
